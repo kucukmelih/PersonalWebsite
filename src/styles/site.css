@@ -100,6 +100,7 @@ nav a:hover,.foot-links a:hover { color: var(--blue); }
 .experience-section { background: #eef0f5; border-block: 1px solid #dfe3ec; }
 .split-content,.credentials { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(25px,7vw,120px); }
 .section-description { color: var(--mute); margin-top: 13px; }
+.cv-download { margin-top: 20px; }
 .timeline { margin: 3px 0 0; padding: 0; list-style: none; border-left: 1px solid #aeb9d1; }
 .timeline li { position: relative; margin-left: 21px; padding: 0 0 26px; }
 .timeline li:last-child { padding-bottom: 0; }

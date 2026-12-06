@@ -43,7 +43,11 @@ import { capabilities, cases, experience, person } from "../content";
 
     <section class="experience-section" id="deneyim" aria-labelledby="experience-title">
       <div class="shell section split-content" id="Resume">
-        <div><h2 id="experience-title">Deneyim</h2><p class="section-description">Ürün geliştirme, veri hatları ve ekip çalışması.</p></div>
+        <div>
+          <h2 id="experience-title">Deneyim</h2>
+          <p class="section-description">Ürün geliştirme, veri hatları ve ekip çalışması.</p>
+          <a class="button button-outline cv-download" href="/CV_Melih_KUCUK.pdf" download>CV’yi indir (PDF) <span aria-hidden="true">↓</span></a>
+        </div>
         <ol class="timeline">
           {experience.map((item) => <li><p class="eyebrow">{item.date}</p><h3>{item.company}</h3><p class="timeline-role">{item.role}</p><p>{item.details}</p></li>)}
         </ol>

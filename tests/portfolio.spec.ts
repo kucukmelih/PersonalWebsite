@@ -51,3 +51,14 @@ test("keeps legacy section links from the previous portfolio", async ({ page }) 
     await expect(page.locator(`#${fragment}`)).toBeInViewport();
   }
 });
+
+test("downloads the public CV from the experience section", async ({ page, request }) => {
+  await page.goto("/#deneyim");
+  const cv = page.getByRole("link", { name: "CV’yi indir (PDF)" });
+  const response = await request.get("/CV_Melih_KUCUK.pdf");
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  const [download] = await Promise.all([page.waitForEvent("download"), cv.click()]);
+  expect(download.suggestedFilename()).toBe("CV_Melih_KUCUK.pdf");
+});
