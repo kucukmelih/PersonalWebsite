@@ -1,0 +1,31 @@
+---
+import Layout from "../../components/Layout.astro";
+import Diagram from "../../components/Diagram.astro";
+import { cases } from "../../content";
+
+export function getStaticPaths() {
+  return cases.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<Layout title={`${project.title} | Melih Küçük`} description={project.summary} path={`/projeler/${project.slug}/`}>
+  <main id="main" tabindex="-1">
+    <div class="shell case-header">
+      <a class="text-link back" href="/#projeler"><span aria-hidden="true">←</span> Tüm projeler</a>
+      <div class="case-grid">
+        <div>
+          <p class="eyebrow">{project.field}</p>
+          <h1>{project.title}</h1>
+          <p class="case-summary">{project.summary}</p>
+          <p class="case-role">{project.role}{project.period && <><br/>{project.period}</>}</p>
+          {project.link && <a class="text-link" href={project.link}>{project.linkLabel}<span aria-hidden="true">↗</span></a>}
+        </div>
+        <Diagram variant={project.variant} detailed />
+      </div>
+    </div>
+    <section class="shell case-body">
+      {project.sections.map(([heading, detail]) => <div><h2>{heading}</h2><p>{detail}</p></div>)}
+    </section>
+    <div class="shell case-footer"><a class="button button-primary" href="/#projeler">Projeleri incele <span aria-hidden="true">↗</span></a><a class="button button-outline" href="/#iletisim">İletişime geç <span aria-hidden="true">↗</span></a></div>
+  </main>
+</Layout>

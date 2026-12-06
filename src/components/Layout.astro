@@ -1,0 +1,76 @@
+---
+import "@fontsource-variable/manrope";
+import "../styles/site.css";
+import { person } from "../content";
+import { deployment } from "../../deployment.mjs";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  home?: boolean;
+}
+const { title, description, path, home = false } = Astro.props;
+const canonical = path ? new URL(path, deployment.origin).href : undefined;
+const robots = deployment.indexable && path ? "index, follow" : "noindex, nofollow";
+const socialImage = new URL("/images/og.jpg", deployment.origin).href;
+const schema = home && canonical ? {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: canonical,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${canonical}#melih`,
+    name: person.name,
+    url: canonical,
+    jobTitle: person.title,
+    sameAs: [person.github, person.linkedin],
+    knowsAbout: ["Yapay zekâ", "Veri mühendisliği", "Çok platformlu yazılım geliştirme"],
+  },
+} : undefined;
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#f8f8f4" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={home ? "profile" : "website"} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Melih Küçük portföyünün soyut katman görseli" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} is:inline />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Ana içeriğe geç</a>
+    <header class="site-header">
+      <div class="shell masthead">
+        <a class="wordmark" href="/"><span class="initials" aria-hidden="true">MK</span><span>Melih Küçük</span></a>
+        <nav aria-label="Ana menü">
+          <a href="/#projeler">Projeler</a>
+          <a href="/#deneyim">Deneyim</a>
+          <a class="nav-contact" href="/#iletisim">İletişim <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <div class="shell foot-inner">
+        <a class="wordmark" href="/"><span class="initials" aria-hidden="true">MK</span><span>Melih Küçük</span></a>
+        <span>{person.location}</span>
+        <div class="foot-links"><a href={person.github}>GitHub <span aria-hidden="true">↗</span></a><a href={person.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </footer>
+  </body>
+</html>
