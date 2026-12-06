@@ -1,0 +1,21 @@
+---
+const { variant, detailed = false } = Astro.props as {variant: string; detailed?: boolean};
+const labels: Record<string, string> = {
+  otreka: "Çok platformlu ürün", anchovision: "Kişiselleştirilmiş öğrenme", lgs: "RAG öğrenme akışı",
+  nlp: "Metin üretim akışı", club: "Kendi sunucusunda dağıtım"
+};
+---
+<figure class:list={["diagram", `diagram-${variant}`, { "diagram-large": detailed }]} aria-label={detailed ? `${labels[variant]} kavramsal diyagramı` : undefined} aria-hidden={detailed ? undefined : "true"}>
+  {variant === "otreka" ? <div class="devices" aria-hidden="true">
+    <div class="device web"><i></i><i></i><i></i></div><div class="device desktop"><i></i><i></i></div><div class="device phone"><i></i><i></i></div>
+  </div> : variant === "anchovision" ? <div class="orbit" aria-hidden="true">
+    <i class="orbit-a"></i><i class="orbit-b"></i><i class="orbit-c"></i><b></b>
+  </div> : variant === "lgs" ? <div class="rag" aria-hidden="true">
+    <div><span>Soru</span><b></b></div><i>→</i><div><span>Bilgi erişimi</span><b></b></div><i>→</i><div><span>Yanıt</span><b></b></div>
+  </div> : <div class="rag" aria-hidden="true">
+    <div><span>{variant === "nlp" ? "Veri" : "Kaynak"}</span><b></b></div><i>→</i>
+    <div><span>{variant === "nlp" ? "Model" : "Build"}</span><b></b></div><i>→</i>
+    <div><span>{variant === "nlp" ? "Arayüz" : "Yayın"}</span><b></b></div>
+  </div>}
+  {detailed && <figcaption>Kavramsal diyagram · {labels[variant]}</figcaption>}
+</figure>

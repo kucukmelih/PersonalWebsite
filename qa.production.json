@@ -1,0 +1,7 @@
+{
+  "mode": "production",
+  "canonicalOrigin": "https://melihkucuk.com",
+  "routes": ["/", "/projeler/otreka/", "/projeler/anchovision/", "/projeler/lgs-smart-learning-ai/", "/projeler/fikra-uretici/", "/projeler/mau-teknofest/"],
+  "capture": ["/"],
+  "lighthouse": ["/", "/projeler/otreka/"]
+}
