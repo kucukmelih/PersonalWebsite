@@ -22,14 +22,14 @@ export const cases = [
   },
   {
     slug: "anchovision", title: "Anchovision", lang: "en", field: "Girişim, yapay zekâ", variant: "anchovision", year: "2025",
-    summary: "LGS hazırlığı için yapay zekâ destekli mobil eğitim girişimi. YKS ve KPSS hedefte.",
+    summary: "LGS, YKS ve KPSS hazırlığı için yapay zekâ destekli mobil eğitim girişimi.",
     period: "2025’te başladı", role: "Kurucu, mobil uygulama ve yapay zekâ geliştiricisi",
     link: "https://anchovision.com/", linkLabel: "Anchovision sitesini aç",
     sections: [
       ["Problem", "Sınava hazırlanan öğrenciler takıldıkları sorunun yalnızca cevabını değil, çözüm yolunu da anlamak istiyor. Anchovision’ın ana ürünü Sınav Asistanım bu ihtiyaca mobilde odaklanıyor."],
       ["Kişisel katkım", "Girişimi kurdum. Mobil uygulama ve soru çözümünü destekleyen yapay zekâ bileşenleri üzerinde çalıştım."],
       ["Teknik yaklaşım", "Mobil öğrenme akışını, yapay zekâ destekli soru çözümü ve kişiselleştirilmiş öğrenme etrafında şekillendirdim."],
-      ["Çıktı", "LGS hazırlığına odaklanan Sınav Asistanım projesi. Ürünü YKS ve KPSS’ye uyarlamak hedefleniyor. Anchovision ayrıca özel yazılım, mobil uygulama ve web sitesi projeleri geliştiriyor."],
+      ["Çıktı", "LGS, YKS ve KPSS hazırlığına yönelik Sınav Asistanım projesi. Anchovision ayrıca özel yazılım, mobil uygulama ve web sitesi projeleri geliştiriyor."],
     ],
   },
   {
