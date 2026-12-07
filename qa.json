@@ -18,7 +18,7 @@
   ],
   "typography": {
     "displayMax": {
-      "1440": 200
+      "1440": 150
     },
     "reason": "İlk ekrandaki isim afiş boyutunda görüntü başlığı (design/system.md)"
   }
