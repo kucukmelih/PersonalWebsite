@@ -1,0 +1,8 @@
+.env*
+node_modules
+dist
+dist-production
+test-results
+playwright-report
+.astro
+.qa
