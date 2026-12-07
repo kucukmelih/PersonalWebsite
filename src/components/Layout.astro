@@ -1,8 +1,11 @@
 ---
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/sofia-sans";
+import "@fontsource-variable/sofia-sans-extra-condensed";
+import "@fontsource-variable/martian-mono";
 import "../styles/site.css";
 import { person } from "../content";
 import { deployment } from "../../deployment.mjs";
+import SiteCredit from "./SiteCredit.astro";
 
 interface Props {
   title: string;
@@ -13,7 +16,7 @@ interface Props {
 const { title, description, path, home = false } = Astro.props;
 const canonical = path ? new URL(path, deployment.origin).href : undefined;
 const robots = deployment.indexable && path ? "index, follow" : "noindex, nofollow";
-const socialImage = new URL("/images/og.jpg", deployment.origin).href;
+const socialImage = new URL("/images/og.png", deployment.origin).href;
 const schema = home && canonical ? {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -37,7 +40,7 @@ const schema = home && canonical ? {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#f8f8f4" />
+    <meta name="theme-color" content="#121311" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content={home ? "profile" : "website"} />
@@ -48,29 +51,31 @@ const schema = home && canonical ? {
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Melih Küçük portföyünün soyut katman görseli" />
+    <meta property="og:image:alt" content="Melih Küçük, yazılım mühendisi. Koyu zemin üzerinde büyük dar harflerle isim" />
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} is:inline />}
   </head>
   <body>
     <a class="skip" href="#main">Ana içeriğe geç</a>
-    <header class="site-header">
-      <div class="shell masthead">
-        <a class="wordmark" href="/"><span class="initials" aria-hidden="true">MK</span><span>Melih Küçük</span></a>
-        <nav aria-label="Ana menü">
-          <a href="/#projeler">Projeler</a>
-          <a href="/#deneyim">Deneyim</a>
-          <a class="nav-contact" href="/#iletisim">İletişim <span aria-hidden="true">↗</span></a>
-        </nav>
-      </div>
+    <header class="bar">
+      <a class="bar-name" href="/">Melih Küçük</a>
+      <p class="bar-status"><span class="dot" aria-hidden="true"></span>{person.location}</p>
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="/#projeler">Projeler</a></li>
+          <li><a href="/#deneyim">Deneyim</a></li>
+          <li><a href="/#iletisim">İletişim</a></li>
+        </ul>
+      </nav>
     </header>
     <slot />
-    <footer class="site-footer">
-      <div class="shell foot-inner">
-        <a class="wordmark" href="/"><span class="initials" aria-hidden="true">MK</span><span>Melih Küçük</span></a>
-        <span>{person.location}</span>
-        <div class="foot-links"><a href={person.github}>GitHub <span aria-hidden="true">↗</span></a><a href={person.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></div>
-      </div>
+    <footer class="foot">
+      <ul class="foot-links">
+        <li><a href={`mailto:${person.email}`}>E-posta</a></li>
+        <li><a href={person.github} rel="me">GitHub</a></li>
+        <li><a href={person.linkedin} rel="me">LinkedIn</a></li>
+      </ul>
+      <SiteCredit />
     </footer>
   </body>
 </html>

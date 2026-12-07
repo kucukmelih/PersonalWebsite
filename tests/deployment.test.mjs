@@ -65,7 +65,7 @@ test("real Astro builds respect Vercel Production and Preview context", async ()
       }
       assert.ok(home.includes(`rel="canonical" href="${productionOrigin}/"`));
       assert.ok(casePage.includes(`${productionOrigin}/projeler/otreka/`));
-      assert.ok(home.includes(`${productionOrigin}/images/og.jpg`));
+      assert.ok(home.includes(`${productionOrigin}/images/og.png`));
       assert.match(home, /"jobTitle":"Yazılım Mühendisi"/);
       for (const id of ["Home", "About", "Projects", "Resume", "Contact"]) {
         assert.ok(home.includes(`id="${id}"`));

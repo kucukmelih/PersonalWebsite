@@ -2,10 +2,14 @@
 import Layout from "../components/Layout.astro";
 ---
 <Layout title="Sayfa bulunamadı | Melih Küçük" description="Aradığın sayfa bulunamadı.">
-  <main class="shell section missing" id="main" tabindex="-1">
-    <p class="eyebrow">404</p>
-    <h1>Sayfa bulunamadı</h1>
-    <p>Projeleri ve deneyimi ana sayfadan inceleyebilirsin.</p>
-    <a class="button button-primary" href="/">Ana sayfaya dön <span aria-hidden="true">↗</span></a>
+  <main id="main" tabindex="-1">
+    <section class="hero missing" aria-labelledby="missing-title">
+      <h1 id="missing-title" class="display">404</h1>
+      <div class="hero-meta">
+        <p class="hero-role">Bu adreste bir sayfa yok.</p>
+        <p class="hero-text">Projeleri ve deneyimi ana sayfadan inceleyebilirsin.</p>
+        <p class="actions"><a class="button" href="/">Ana sayfaya dön</a></p>
+      </div>
+    </section>
   </main>
 </Layout>
