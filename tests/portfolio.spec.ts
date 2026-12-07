@@ -25,7 +25,7 @@ test("keeps the demo out of indexing and serves a real 404", async ({ page }) =>
   const missing = await page.goto("/bulunmayan-sayfa/");
   expect(missing?.status()).toBe(404);
   await page.getByRole("link", { name: "Ana sayfaya dön" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Melih Küçük.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Melih Küçük");
 });
 
 test("loads all case studies and keeps long titles inside the viewport", async ({ page }) => {

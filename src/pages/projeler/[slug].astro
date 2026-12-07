@@ -4,28 +4,34 @@ import Diagram from "../../components/Diagram.astro";
 import { cases } from "../../content";
 
 export function getStaticPaths() {
-  return cases.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  return cases.map((project, index) => ({ params: { slug: project.slug }, props: { project, index } }));
 }
-const { project } = Astro.props;
+const { project, index } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, "0");
+const next = cases[(index + 1) % cases.length];
 ---
 <Layout title={`${project.title} | Melih Küçük`} description={project.summary} path={`/projeler/${project.slug}/`}>
   <main id="main" tabindex="-1">
-    <div class="shell case-header">
-      <a class="text-link back" href="/#projeler"><span aria-hidden="true">←</span> Tüm projeler</a>
-      <div class="case-grid">
-        <div>
-          <p class="eyebrow">{project.field}</p>
-          <h1>{project.title}</h1>
-          <p class="case-summary">{project.summary}</p>
-          <p class="case-role">{project.role}{project.period && <><br/>{project.period}</>}</p>
-          {project.link && <a class="text-link" href={project.link}>{project.linkLabel}<span aria-hidden="true">↗</span></a>}
-        </div>
-        <Diagram variant={project.variant} detailed />
-      </div>
-    </div>
-    <section class="shell case-body">
-      {project.sections.map(([heading, detail]) => <div><h2>{heading}</h2><p>{detail}</p></div>)}
+    <section class="case-head" aria-labelledby="case-title">
+      <p class="case-nav"><a class="link" href="/#projeler">Tüm projeler</a><span class="mono">{pad(index + 1)} / {pad(cases.length)}</span></p>
+      <h1 id="case-title" class="display case-title" lang={project.lang}>{project.title}</h1>
+      <p class="case-summary">{project.summary}</p>
+      <dl class="case-meta">
+        <div><dt>Alan</dt><dd>{project.field}</dd></div>
+        <div><dt>Rol</dt><dd>{project.role}</dd></div>
+        {project.period && <div><dt>Dönem</dt><dd>{project.period}</dd></div>}
+        {project.link && <div><dt>Bağlantı</dt><dd><a class="link" href={project.link}>{project.linkLabel}</a></dd></div>}
+      </dl>
     </section>
-    <div class="shell case-footer"><a class="button button-primary" href="/#projeler">Projeleri incele <span aria-hidden="true">↗</span></a><a class="button button-outline" href="/#iletisim">İletişime geç <span aria-hidden="true">↗</span></a></div>
+    <div class="case-flow"><Diagram variant={project.variant} detailed /></div>
+    <section class="case-body" aria-label="Proje ayrıntıları">
+      {project.sections.map(([heading, detail]) => (
+        <div class="case-row"><h2>{heading}</h2><p>{detail}</p></div>
+      ))}
+    </section>
+    <nav class="case-next" aria-label="Sonraki proje">
+      <a href={`/projeler/${next.slug}/`}><span class="mono">Sonraki</span><span class="case-next-title" lang={next.lang}>{next.title}</span></a>
+      <a class="link" href="/#iletisim">İletişime geç</a>
+    </nav>
   </main>
 </Layout>

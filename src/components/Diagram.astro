@@ -1,21 +1,86 @@
 ---
-const { variant, detailed = false } = Astro.props as {variant: string; detailed?: boolean};
-const labels: Record<string, string> = {
-  otreka: "Çok platformlu ürün", anchovision: "Kişiselleştirilmiş öğrenme", lgs: "RAG öğrenme akışı",
-  nlp: "Metin üretim akışı", club: "Kendi sunucusunda dağıtım"
+// Kavramsal akış şemaları: her projenin mimarisini düğüm ve bağlantılarla özetler.
+// Gerçek sistem çizimi değildir; figcaption bunu belirtir.
+interface Props { variant: string; detailed?: boolean }
+const { variant, detailed = false } = Astro.props;
+
+type Node = { x: number; y: number; label: string; hot?: boolean };
+type Flow = { nodes: Node[]; edges: [number, number][]; caption: string };
+
+const flows: Record<string, Flow> = {
+  otreka: {
+    caption: "Çok platformlu ürün: üç yüzey, ortak ürün çekirdeği",
+    nodes: [
+      { x: 20, y: 20, label: "Masaüstü" },
+      { x: 20, y: 90, label: "Mobil" },
+      { x: 20, y: 160, label: "Web" },
+      { x: 280, y: 90, label: "Ürün çekirdeği", hot: true },
+      { x: 280, y: 160, label: "Kurulum" },
+    ],
+    edges: [[0, 3], [1, 3], [2, 3], [3, 4]],
+  },
+  anchovision: {
+    caption: "Kişiselleştirilmiş öğrenme: soru, yapay zekâ, adım adım çözüm",
+    nodes: [
+      { x: 20, y: 90, label: "Soru" },
+      { x: 190, y: 90, label: "Yapay zekâ", hot: true },
+      { x: 360, y: 20, label: "Çözüm adımları" },
+      { x: 360, y: 160, label: "Seviye" },
+    ],
+    edges: [[0, 1], [1, 2], [1, 3]],
+  },
+  lgs: {
+    caption: "RAG öğrenme akışı: soru, bilgi erişimi, yanıt",
+    nodes: [
+      { x: 20, y: 90, label: "Soru" },
+      { x: 190, y: 20, label: "Bilgi erişimi", hot: true },
+      { x: 190, y: 160, label: "Öğrenci profili" },
+      { x: 360, y: 90, label: "Yanıt" },
+    ],
+    edges: [[0, 1], [0, 2], [1, 3], [2, 3]],
+  },
+  nlp: {
+    caption: "Metin üretim akışı: veri, model, arayüz",
+    nodes: [
+      { x: 20, y: 90, label: "Fıkra verisi" },
+      { x: 190, y: 90, label: "Model", hot: true },
+      { x: 360, y: 90, label: "Web arayüzü" },
+    ],
+    edges: [[0, 1], [1, 2]],
+  },
+  club: {
+    caption: "Kendi sunucusunda dağıtım: kaynak, build, yayın",
+    nodes: [
+      { x: 20, y: 90, label: "Kaynak" },
+      { x: 190, y: 90, label: "Build" },
+      { x: 360, y: 90, label: "Kulüp sunucusu", hot: true },
+    ],
+    edges: [[0, 1], [1, 2]],
+  },
+};
+const flow = flows[variant];
+const W = 142, H = 44, C = 9;
+const box = (x: number, y: number) =>
+  `M${x + C} ${y}H${x + W}V${y + H - C}L${x + W - C} ${y + H}H${x}V${y + C}Z`;
+const edge = ([a, b]: [number, number]) => {
+  const from = flow.nodes[a], to = flow.nodes[b];
+  const x1 = from.x + W, y1 = from.y + H / 2, x2 = to.x, y2 = to.y + H / 2;
+  if (to.x <= from.x) return `M${from.x + W / 2} ${from.y + H}V${to.y}`;
+  const mid = (x1 + x2) / 2;
+  return `M${x1} ${y1}H${mid}V${y2}H${x2}`;
 };
 ---
-<figure class:list={["diagram", `diagram-${variant}`, { "diagram-large": detailed }]} aria-label={detailed ? `${labels[variant]} kavramsal diyagramı` : undefined} aria-hidden={detailed ? undefined : "true"}>
-  {variant === "otreka" ? <div class="devices" aria-hidden="true">
-    <div class="device web"><i></i><i></i><i></i></div><div class="device desktop"><i></i><i></i></div><div class="device phone"><i></i><i></i></div>
-  </div> : variant === "anchovision" ? <div class="orbit" aria-hidden="true">
-    <i class="orbit-a"></i><i class="orbit-b"></i><i class="orbit-c"></i><b></b>
-  </div> : variant === "lgs" ? <div class="rag" aria-hidden="true">
-    <div><span>Soru</span><b></b></div><i>→</i><div><span>Bilgi erişimi</span><b></b></div><i>→</i><div><span>Yanıt</span><b></b></div>
-  </div> : <div class="rag" aria-hidden="true">
-    <div><span>{variant === "nlp" ? "Veri" : "Kaynak"}</span><b></b></div><i>→</i>
-    <div><span>{variant === "nlp" ? "Model" : "Build"}</span><b></b></div><i>→</i>
-    <div><span>{variant === "nlp" ? "Arayüz" : "Yayın"}</span><b></b></div>
-  </div>}
-  {detailed && <figcaption>Kavramsal diyagram · {labels[variant]}</figcaption>}
+<figure class:list={["flow", { "flow-large": detailed }]}>
+  <svg viewBox="0 0 520 224" role="img" aria-label={flow.caption}>
+    <g class="flow-edges">
+      {flow.edges.map((pair) => <path d={edge(pair)} class:list={{ hot: flow.nodes[pair[1]].hot || flow.nodes[pair[0]].hot }} />)}
+    </g>
+    {flow.nodes.map((node) => (
+      <g class:list={["flow-node", { hot: node.hot }]}>
+        <path d={box(node.x, node.y)} />
+        <text x={node.x + 14} y={node.y + H / 2 + 5}>{node.label}</text>
+      </g>
+    ))}
+  </svg>
+  {detailed && <figcaption>Kavramsal şema, gerçek sistem çizimi değildir.</figcaption>}
 </figure>

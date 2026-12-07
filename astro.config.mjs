@@ -7,5 +7,5 @@ export default defineConfig({
   trailingSlash: "always",
   build: { inlineStylesheets: "never" },
   site: deployment.origin,
-  vite: { plugins: [tailwind()] },
+  vite: { plugins: [tailwind()], build: { assetsInlineLimit: 0 } },
 });
