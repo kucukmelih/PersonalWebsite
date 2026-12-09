@@ -9,8 +9,13 @@ export function getStaticPaths() {
 const { project, index } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, "0");
 const next = cases[(index + 1) % cases.length];
+// Arama sonucu için: kısa başlıklara proje alanı eklenir, açıklama rolle tamamlanır (yalnızca mevcut bilgiler).
+const shortTitle = `${project.title} | Melih Küçük`;
+const pageTitle = shortTitle.length < 30 ? `${project.title}: ${project.field} | Melih Küçük` : shortTitle;
+const role = project.role.charAt(0).toLocaleLowerCase("tr") + project.role.slice(1);
+const pageDescription = `${project.summary} Melih Küçük’ün rolü: ${role}.`;
 ---
-<Layout title={`${project.title} | Melih Küçük`} description={project.summary} path={`/projeler/${project.slug}/`}>
+<Layout title={pageTitle} description={pageDescription} path={`/projeler/${project.slug}/`} crumb={project.title}>
   <main id="main" tabindex="-1">
     <section class="case-head" aria-labelledby="case-title">
       <p class="case-nav"><a class="link" href="/#projeler">Tüm projeler</a><span class="mono">{pad(index + 1)} / {pad(cases.length)}</span></p>

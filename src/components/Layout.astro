@@ -12,8 +12,9 @@ interface Props {
   description: string;
   path?: string;
   home?: boolean;
+  crumb?: string;
 }
-const { title, description, path, home = false } = Astro.props;
+const { title, description, path, home = false, crumb } = Astro.props;
 const canonical = path ? new URL(path, deployment.origin).href : undefined;
 const robots = deployment.indexable && path ? "index, follow" : "noindex, nofollow";
 const socialImage = new URL("/images/og.png", deployment.origin).href;
@@ -30,6 +31,13 @@ const schema = home && canonical ? {
     sameAs: [person.github, person.linkedin],
     knowsAbout: ["Yapay zekâ", "Veri mühendisliği", "Çok platformlu yazılım geliştirme"],
   },
+} : crumb && canonical ? {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: person.name, item: new URL("/", canonical).href },
+    { "@type": "ListItem", position: 2, name: crumb, item: canonical },
+  ],
 } : undefined;
 ---
 <!doctype html>
