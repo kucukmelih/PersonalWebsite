@@ -264,6 +264,34 @@ p { margin: 0; text-wrap: pretty; }
 .flow-node.hot path { fill: var(--color-signal); stroke: var(--color-signal); }
 .flow-node text { font-family: var(--font-mono); font-size: 11px; fill: var(--color-ink); }
 .flow-node.hot text { fill: var(--color-signal-ink); font-weight: 600; }
+/* İmza anı "Akış": şema açılınca veri paketleri hatlar boyunca sütun sırasıyla hedef düğüme akar */
+.flow-packets path { fill: none; stroke: var(--color-signal); stroke-width: 4; stroke-linecap: square; stroke-dasharray: 0.12 1; stroke-dashoffset: 0.12; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .index li:hover .flow-packets path,
+  .index li:focus-within .flow-packets path,
+  .case-flow .flow-packets path { animation: packet 900ms cubic-bezier(0.4, 0, 0.2, 1) 3 both; }
+  .index li:hover .flow-packets .step-1,
+  .index li:focus-within .flow-packets .step-1,
+  .case-flow .flow-packets .step-1 { animation-delay: 450ms; }
+  .flow-packets .step-2 { animation-delay: 900ms !important; }
+  .case-flow .flow-packets path { animation-iteration-count: 2; }
+  .case-flow .flow-packets .step-0 { animation-delay: 400ms; }
+  .case-flow .flow-packets .step-1 { animation-delay: 850ms; }
+  .index li:hover .flow-node.hot path,
+  .index li:focus-within .flow-node.hot path,
+  .case-flow .flow-node.hot path { animation: receive 900ms ease-out 3 both; animation-delay: 700ms; }
+  .case-flow .flow-node.hot path { animation-iteration-count: 2; animation-delay: 1100ms; }
+}
+@keyframes packet {
+  0% { stroke-dashoffset: 0.12; opacity: 1; }
+  85% { opacity: 1; }
+  100% { stroke-dashoffset: -0.88; opacity: 0; }
+}
+@keyframes receive {
+  0%, 100% { stroke-width: 1.25; }
+  30% { stroke-width: 6; }
+}
+
 .flow figcaption { margin-top: 0.75rem; font-family: var(--font-mono); font-size: var(--text-step--2); color: var(--color-muted); }
 
 /* Deneyim günlüğü */

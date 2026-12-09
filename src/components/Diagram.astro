@@ -69,11 +69,17 @@ const edge = ([a, b]: [number, number]) => {
   const mid = (x1 + x2) / 2;
   return `M${x1} ${y1}H${mid}V${y2}H${x2}`;
 };
+// Paketler kaynaktan hedefe sütun sırasıyla akar: önce ilk sütunun hatları, sonra sonrakiler.
+const columns = [...new Set(flow.nodes.map((n) => n.x))].sort((a, b) => a - b);
+const step = (pair: [number, number]) => `step-${columns.indexOf(flow.nodes[pair[0]].x)}`;
 ---
 <figure class:list={["flow", { "flow-large": detailed }]}>
-  <svg viewBox="0 0 520 224" role="img" aria-label={flow.caption}>
+  <svg viewBox="0 0 520 224" role="img" aria-label={flow.caption} data-signature="akis">
     <g class="flow-edges">
       {flow.edges.map((pair) => <path d={edge(pair)} class:list={{ hot: flow.nodes[pair[1]].hot || flow.nodes[pair[0]].hot }} />)}
+    </g>
+    <g class="flow-packets">
+      {flow.edges.map((pair) => <path d={edge(pair)} pathLength="1" class={step(pair)} />)}
     </g>
     {flow.nodes.map((node) => (
       <g class:list={["flow-node", { hot: node.hot }]}>
