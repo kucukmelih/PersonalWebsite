@@ -72,9 +72,31 @@ const edge = ([a, b]: [number, number]) => {
 // Paketler kaynaktan hedefe sütun sırasıyla akar: önce ilk sütunun hatları, sonra sonrakiler.
 const columns = [...new Set(flow.nodes.map((n) => n.x))].sort((a, b) => a - b);
 const step = (pair: [number, number]) => `step-${columns.indexOf(flow.nodes[pair[0]].x)}`;
+// Geniş çizimin sınırları: viewBox düğümlerin kapladığı alana oturur.
+const pad = 8;
+const maxX = Math.max(...flow.nodes.map((n) => n.x)) + W + pad;
+const maxY = Math.max(...flow.nodes.map((n) => n.y)) + H + pad;
+const wide = `${20 - pad} ${20 - pad} ${maxX - 20 + pad} ${maxY - 20 + pad}`;
+// Dar ekran: her düğüm kendi satırında, bağlantılar soldaki kanallarda iner. Etiketler gerçek boyutta okunur.
+const order = flow.nodes.map((n, i) => i).sort((a, b) => flow.nodes[a].x - flow.nodes[b].x || flow.nodes[a].y - flow.nodes[b].y);
+const row = (i: number) => order.indexOf(i);
+const SX = 16 + flow.edges.length * 9, SW = 300 - SX, SH = 36, SG = 50;
+const stackBox = (i: number) => {
+  const y = 8 + row(i) * SG;
+  return `M${SX + 7} ${y}H${SX + SW}V${y + SH - 7}L${SX + SW - 7} ${y + SH}H${SX}V${y + 7}Z`;
+};
+const stackEdge = ([a, b]: [number, number], lane: number) => {
+  const y1 = 8 + row(a) * SG + SH / 2, y2 = 8 + row(b) * SG + SH / 2, x = SX - 9 - lane * 9;
+  return `M${SX} ${y1}H${x}V${y2}H${SX}`;
+};
+// Kısa bağlantılar kutuya yakın kanalı alır, uzunlar dışarıdan dolaşır.
+const span = ([a, b]: [number, number]) => Math.abs(row(b) - row(a));
+const byspan = flow.edges.map((e, i) => i).sort((a, b) => span(flow.edges[a]) - span(flow.edges[b]));
+const lanes = flow.edges.map((e, i) => byspan.indexOf(i));
+const stackHeight = 16 + (flow.nodes.length - 1) * SG + SH;
 ---
 <figure class:list={["flow", { "flow-large": detailed }]}>
-  <svg viewBox="0 0 520 224" role="img" aria-label={flow.caption} data-signature="akis">
+  <svg class="flow-wide" viewBox={wide} role="img" aria-label={flow.caption} data-signature="akis">
     <g class="flow-edges">
       {flow.edges.map((pair) => <path d={edge(pair)} class:list={{ hot: flow.nodes[pair[1]].hot || flow.nodes[pair[0]].hot }} />)}
     </g>
@@ -85,6 +107,20 @@ const step = (pair: [number, number]) => `step-${columns.indexOf(flow.nodes[pair
       <g class:list={["flow-node", { hot: node.hot }]}>
         <path d={box(node.x, node.y)} />
         <text x={node.x + 14} y={node.y + H / 2 + 5}>{node.label}</text>
+      </g>
+    ))}
+  </svg>
+  <svg class="flow-stack" viewBox={`0 0 308 ${stackHeight}`} role="img" aria-label={flow.caption}>
+    <g class="flow-edges">
+      {flow.edges.map((pair, i) => <path d={stackEdge(pair, lanes[i])} class:list={{ hot: flow.nodes[pair[1]].hot || flow.nodes[pair[0]].hot }} />)}
+    </g>
+    <g class="flow-packets">
+      {flow.edges.map((pair, i) => <path d={stackEdge(pair, lanes[i])} pathLength="1" class={step(pair)} />)}
+    </g>
+    {flow.nodes.map((node, i) => (
+      <g class:list={["flow-node", { hot: node.hot }]}>
+        <path d={stackBox(i)} />
+        <text x={SX + 12} y={8 + row(i) * SG + SH / 2 + 5}>{node.label}</text>
       </g>
     ))}
   </svg>
