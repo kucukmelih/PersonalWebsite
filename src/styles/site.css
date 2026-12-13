@@ -29,6 +29,9 @@
   --edge: clamp(1.25rem, 4vw, 3.5rem);
   --max: 96rem;
   --cut: 0.7rem;
+  /* Üst şeridin yüksekliği: 0.65rem·2 dolgu + 2.75rem bağlantı + 1px kenar. Bölüme atlayınca
+     hedef şeridin tam altına gelir (scroll-padding-top). */
+  --bar-h: calc(4.05rem + 1px);
   color-scheme: dark;
 }
 
@@ -37,6 +40,7 @@ html {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--bar-h);
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -100,6 +104,7 @@ p { margin: 0; text-wrap: pretty; }
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 1rem;
+  min-height: var(--bar-h);
   padding: 0.65rem var(--edge);
   background: var(--color-ground);
   border-bottom: 1px solid var(--color-line);
