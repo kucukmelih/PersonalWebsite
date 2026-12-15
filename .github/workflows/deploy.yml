@@ -1,0 +1,48 @@
+# main dalına her push'ta siteyi Cloudflare'a yayımlar. Elle başlatmak için Actions → Deploy → Run workflow.
+# Repo ayarları → Secrets and variables → Actions:
+#   Secret   CLOUDFLARE_API_TOKEN   "Edit Cloudflare Workers" şablonundan, yalnızca bu hesaba
+#                                   ve melihkucuk.com alanına sınırlı anahtar
+#   Variable CLOUDFLARE_ACCOUNT_ID  Cloudflare hesap kimliği (gizli değil)
+# Yayın sırası: tip kontrolü ve yayın testi → üretim build'i → sayfa listesi → ana site → www yönlendirmesi.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm run test:deployment
+      - run: npm run build
+        env:
+          SITE_MODE: production
+          SITE_ORIGIN: https://melihkucuk.com
+      - run: node scripts/slash-routes.mjs
+      - run: npx --yes wrangler@4.171.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - run: npx --yes wrangler@4.171.0 deploy --config wrangler.www.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - run: npm run verify:live -- https://melihkucuk.com

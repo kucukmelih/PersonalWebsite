@@ -72,13 +72,43 @@ test("real Astro builds respect Vercel Production and Preview context", async ()
       }
       assert.match(fallback, /content="noindex, nofollow"/);
       assert.ok(robots.includes(indexable ? `Sitemap: ${productionOrigin}/sitemap.xml` : "Disallow: /"));
-      assert.equal([...sitemap.matchAll(/<loc>/g)].length, 6);
-      assert.doesNotMatch(sitemap, /vercel\.app|127\.0\.0\.1/);
       const files = await readdir(output);
+      assert.equal([...sitemap.matchAll(/<loc>/g)].length, (await readdir(join(output, "projeler"))).length + 1 + Number(files.includes("kvkk-aydinlatma-metni")));
+      assert.doesNotMatch(sitemap, /vercel\.app|127\.0\.0\.1/);
       assert.ok(files.includes("404.html"));
-      assert.ok(!files.includes("_headers"));
+      assert.ok(files.includes("_headers"));
     }
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
+});
+
+
+test("Cloudflare serves the static build with the existing security headers", async () => {
+  const config = JSON.parse(await readFile(join(root, "wrangler.jsonc"), "utf8"));
+  const { run_worker_first: slashless, ...assets } = config.assets;
+  assert.deepEqual(assets, {
+    directory: "./dist",
+    html_handling: "force-trailing-slash",
+    not_found_handling: "404-page",
+  });
+  // Worker yalnızca sonda eğik çizgisiz sayfa adreslerinde çalışır; dosyalar ücretsiz sunulmaya devam eder.
+  assert.equal(config.main, "./deployment/slash-redirect.mjs");
+  assert.ok(Array.isArray(slashless) && slashless.length > 0);
+  for (const route of slashless) assert.match(route, /^\/[a-z0-9-]+(\/[a-z0-9-]+)*$/);
+  assert.equal(config.workers_dev, false);
+  assert.equal(config.preview_urls, false);
+
+  const headers = await readFile(join(root, "public/_headers"), "utf8");
+  assert.match(headers, /X-Content-Type-Options: nosniff/);
+  assert.match(headers, /frame-ancestors 'none'/);
+  assert.match(headers, /Strict-Transport-Security: max-age=63072000/);
+  assert.match(headers, /Cache-Control: public, max-age=31536000, immutable/);
+});
+
+test("slashless page addresses redirect permanently and keep the query", async () => {
+  const { default: worker } = await import("../deployment/slash-redirect.mjs");
+  const response = worker.fetch(new Request("https://melihkucuk.com/projeler/otreka?kaynak=cv"));
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get("location"), "https://melihkucuk.com/projeler/otreka/?kaynak=cv");
 });
