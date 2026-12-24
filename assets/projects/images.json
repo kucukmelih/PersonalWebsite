@@ -1,0 +1,6 @@
+{
+  "client-site/masaustu": { "file": "client-site/masaustu.png", "widths": [720, 1080, 1440], "permission": "client-site" },
+  "client-site/masa": { "file": "client-site/masa.png", "widths": [720, 1080, 1440], "permission": "client-site" },
+  "client-site/mobil": { "file": "client-site/mobil.png", "widths": [360, 540, 780], "permission": "client-site" },
+  "client-site/mobil-demleme": { "file": "client-site/mobil-demleme.png", "widths": [360, 540, 780], "permission": "client-site" }
+}

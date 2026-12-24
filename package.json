@@ -1,31 +1,36 @@
 {
-  "name": "melih-kucuk",
+  "name": "melih-kucuk-portfolyo",
   "version": "1.0.0",
   "private": true,
+  "description": "Melih Küçük kişisel portfolyo sitesi",
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": ">=20.9"
   },
   "scripts": {
-    "dev": "astro dev",
-    "check": "astro check",
-    "build": "astro build",
-    "preview": "node scripts/preview.mjs",
+    "media": "node scripts/build-media.mjs",
+    "dev": "npm run media && next dev",
+    "build": "npm run media && next build && node scripts/postbuild.mjs",
+    "start": "node scripts/serve.mjs out 4321",
+    "typecheck": "npm run media && next typegen && tsc --noEmit",
+    "lint": "eslint src content scripts tests playwright.config.ts",
     "test": "playwright test",
-    "test:deployment": "node --test tests/deployment.test.mjs",
-    "verify:live": "node scripts/verify-live.mjs"
+    "og": "node scripts/og.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/martian-mono": "5.3.1",
-    "@fontsource-variable/sofia-sans": "5.3.1",
-    "@fontsource-variable/sofia-sans-extra-condensed": "5.3.1",
-    "astro": "7.4.14"
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.12",
     "@playwright/test": "1.65.2",
-    "@tailwindcss/vite": "4.3.5",
-    "tailwindcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
+    "sharp": "0.35.6",
     "typescript": "6.0.3"
   }
 }

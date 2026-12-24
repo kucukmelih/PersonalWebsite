@@ -1,0 +1,62 @@
+# Apache 2.4 ayarları. Site statik dosyalardan oluşur, PHP ya da Node gerekmez.
+# nginx karşılığı: docs/nginx.ornek.conf
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+# Nokta ile başlayan dosyalar (bu dosya dahil) dışarıdan açılmaz
+<IfModule mod_alias.c>
+  RedirectMatch 404 "/\.(?!well-known/)"
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Betik ve kaynak kuralları her sayfanın kendi <meta> etiketindedir;
+  # frame-ancestors yalnız başlık olarak geçerlidir.
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
+
+  # Sertifika sorunsuz çalıştığından emin olduktan sonra açın:
+  # Header always set Strict-Transport-Security "max-age=31536000"
+
+  # Adında içerik özeti olan dosyalar bir yıl saklanır, geri kalan her şey
+  # her açılışta sunucuya sorulur (değişmediyse 304 döner).
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/_next/static/" OZETLI
+    SetEnvIf Request_URI "^/media/images/" OZETLI
+    SetEnvIf Request_URI "^/media/figures-[0-9a-f]+\.webp$" OZETLI
+  </IfModule>
+  Header set Cache-Control "no-cache"
+  Header set Cache-Control "public, max-age=31536000, immutable" env=OZETLI
+</IfModule>
+
+<IfModule mod_filter.c>
+  <IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/javascript application/javascript application/json application/xml image/svg+xml
+  </IfModule>
+  <IfModule !mod_brotli.c>
+    <IfModule mod_deflate.c>
+      AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json application/xml image/svg+xml
+    </IfModule>
+  </IfModule>
+</IfModule>
+
+# HTTPS'e ve www'siz adrese yönlendirme çoğu barındırma panelinde tek düğmedir.
+# Panelde yoksa, sertifika çalıştıktan sonra aşağıdaki beş satırı açın:
+# RewriteEngine On
+# RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+# RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

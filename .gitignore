@@ -1,9 +1,21 @@
 node_modules/
-.astro/
-dist/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.env*.local
+
+# Üretilen görseller: npm run media ile assets/ klasöründen yeniden oluşur
+public/media/
+public/favicon.ico
+public/apple-touch-icon.png
+src/generated/
+
+# Test ekran görüntüleri ve raporları
+reports/
 test-results/
 playwright-report/
-.env*
-.vercel/
-.qa/
-dist-production/
+
+# İzin gelene kadar müşteri görselleri ve adı depoya girmez
+assets/projects/client-site/

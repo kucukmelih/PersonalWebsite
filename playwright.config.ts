@@ -1,16 +1,28 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig, devices } from '@playwright/test';
 
-const baseURL = "http://127.0.0.1:4387";
+/**
+ * Testler üretilmiş siteyi (out/) açar; önce `npm run build` gerekir.
+ *   npm test                     hepsi
+ *   npx playwright test gezinme  tek dosya
+ */
+const PORT = 4322;
+const gpu = process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--enable-unsafe-swiftshader'];
+
+const chrome = { ...devices['Desktop Chrome'], launchOptions: { args: gpu } };
+
 export default defineConfig({
-  testDir: "./tests",
+  testDir: 'tests',
+  outputDir: 'reports/test-results',
+  reporter: [['list'], ['json', { outputFile: 'reports/test.json' }]],
   fullyParallel: true,
-  reporter: [["list"], ["json", { outputFile: "test-results/report.json" }]],
-  use: { baseURL, reducedMotion: "reduce" },
-  webServer: { command: "node scripts/preview.mjs dist 4387", url: baseURL, reuseExistingServer: false },
+  workers: process.env.CI ? 2 : 4,
+  timeout: 45_000,
+  use: { baseURL: `http://localhost:${PORT}`, locale: 'tr-TR', trace: 'off' },
+  webServer: { command: `node scripts/serve.mjs out ${PORT}`, url: `http://localhost:${PORT}`, reuseExistingServer: true },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "firefox", use: { ...devices["Desktop Firefox"], viewport: { width: 1440, height: 900 } } },
-    { name: "webkit", use: { ...devices["Desktop Safari"], viewport: { width: 1440, height: 900 } } },
-    { name: "mobile", use: { ...devices["iPhone 13"] } },
+    { name: 'chromium', use: { ...chrome, viewport: { width: 1440, height: 900 } }, testIgnore: /tarayicilar/ },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } }, testMatch: /tarayicilar|sekiller/ },
+    { name: 'safari', use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } }, testMatch: /tarayicilar|sekiller/ },
+    { name: 'iphone', use: { ...devices['iPhone 14'] }, testMatch: /tarayicilar|sekiller/ },
   ],
 });

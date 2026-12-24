@@ -1,0 +1,798 @@
+/*
+ * Sahne yerleşimleri. --x ve --y tasvirin merkezi, --w genişliğidir ve
+ * perdenin kendi ölçüsüne bağlıdır (cqw / cqh).
+ */
+@layer stage {
+  /* Açılış */
+  .h-pencere {
+    --x: 69.5cqw;
+    --y: 31cqh;
+    --w: min(36cqw, 78cqh);
+  }
+  .h-telefon {
+    --x: 88cqw;
+    --y: 59cqh;
+    --w: 33cqh;
+  }
+  .h-balon {
+    --x: 33cqw;
+    --y: 23cqh;
+    --w: 14cqw;
+  }
+  .h-kod {
+    --x: 13cqw;
+    --y: 20cqh;
+    --w: 17cqw;
+  }
+  .h-fincan {
+    --x: 61cqw;
+    --y: 84cqh;
+    --w: 15cqw;
+  }
+  .h-imlec {
+    --x: 70cqw;
+    --y: 60cqh;
+    --w: 5.4cqw;
+  }
+  /* Dar ekranda başlık ışığın üst yarısını kaplar, tasvirler altına dizilir */
+  @media (max-width: 60rem) {
+    .h-pencere {
+      --x: 40cqw;
+      --y: 74cqh;
+      --w: min(64cqw, 72cqh);
+    }
+    .h-telefon {
+      --x: 82cqw;
+      --y: 70cqh;
+      --w: min(23cqw, 27cqh);
+    }
+    .h-balon {
+      --x: 79cqw;
+      --y: 9cqh;
+      --w: min(16cqw, 20cqh);
+    }
+    .h-kod {
+      --x: 8cqw;
+      --y: 48cqh;
+      --w: min(20cqw, 26cqh);
+    }
+    .h-fincan {
+      --x: 60cqw;
+      --y: 97cqh;
+      --w: min(20cqw, 24cqh);
+    }
+    .h-imlec {
+      --x: 60cqw;
+      --y: 82cqh;
+      --w: min(8cqw, 10cqh);
+    }
+  }
+  /* Kısa telefonda ışık alçalır, başlık yarısını doldurur: tasvirler kalan yarıya sığar */
+  @media (max-width: 60rem) {
+    @container (max-height: 20rem) {
+      .h-telefon {
+        --y: 76cqh;
+        --w: min(23cqw, 22cqh);
+      }
+      .h-kod {
+        --x: 7cqw;
+        --y: 74cqh;
+        --w: min(16cqw, 20cqh);
+      }
+    }
+  }
+
+  /* Anchovision */
+  .a-tel {
+    --w: min(40cqh, 17cqw);
+  }
+  .a-tel-1 {
+    --x: 51.5cqw;
+    --y: 53cqh;
+  }
+  /* Ortadaki telefon, ışığa taşan başlığın son harfine değmeden altında başlar */
+  .a-tel-2 {
+    --x: 71.5cqw;
+    --y: 48.5cqh;
+  }
+  .a-tel-3 {
+    --x: 90.2cqw;
+    --y: 55cqh;
+  }
+  /* Uzaktaki soru kâğıdı: yalnız ışığın solu boşsa görünür */
+  .a-kagit {
+    --x: 17cqw;
+    --y: 40cqh;
+    --w: min(17cqw, 38cqh);
+  }
+  .scene-box .a-kagit {
+    display: none;
+  }
+  /* Duvar ve sıradaki proje. Proje sayfasının açılışı aşağıda, ötekilerle birlikte */
+  .tile-screen .a-tel {
+    --w: min(37cqh, 15.5cqw);
+  }
+  .tile-screen .a-tel-1 {
+    --x: 53cqw;
+  }
+  .tile-screen .a-tel-2 {
+    --x: 70cqw;
+  }
+  .tile-screen .a-tel-3 {
+    --x: 87cqw;
+  }
+  .scene-box .a-tel {
+    --w: min(39cqh, 29cqw);
+  }
+  .scene-box .a-tel-1 {
+    --x: 18.5cqw;
+  }
+  .scene-box .a-tel-2 {
+    --x: 51cqw;
+  }
+  .scene-box .a-tel-3 {
+    --x: 83cqw;
+  }
+  @media (max-width: 60rem) {
+    .a-kagit {
+      display: none;
+    }
+    /* Gölgeler üst üste binince birbirine karışır: telefonlar yan yana sığar */
+    .act-screen .a-tel {
+      --w: min(35cqh, 29.5cqw);
+    }
+    .act-screen .a-tel-1 {
+      --x: 17cqw;
+      --y: 58cqh;
+    }
+    .act-screen .a-tel-2 {
+      --x: 50cqw;
+      --y: 50cqh;
+    }
+    .act-screen .a-tel-3 {
+      --x: 82.8cqw;
+      --y: 60cqh;
+    }
+    /* Başlık alt kenarda durduğu için telefonlar ondan önce biter */
+    :is(.p-screen, .tile-screen) .a-tel {
+      --w: min(31cqh, 29.5cqw);
+    }
+    :is(.p-screen, .tile-screen) .a-tel-1 {
+      --x: 17.2cqw;
+      --y: 49cqh;
+    }
+    :is(.p-screen, .tile-screen) .a-tel-2 {
+      --x: 50cqw;
+      --y: 42cqh;
+    }
+    :is(.p-screen, .tile-screen) .a-tel-3 {
+      --x: 82.8cqw;
+      --y: 51cqh;
+    }
+    /* Yatay telefonda "sıradaki proje" başlığı ışığın solunu kaplar: telefonlar sağında toplanır */
+    @container (min-aspect-ratio: 5/2) {
+      .scene-box .a-tel {
+        --w: 48cqh;
+      }
+      .scene-box .a-tel-1 {
+        --x: 57cqw;
+        --y: 38cqh;
+      }
+      .scene-box .a-tel-2 {
+        --x: 74cqw;
+        --y: 32cqh;
+      }
+      .scene-box .a-tel-3 {
+        --x: 91cqw;
+        --y: 40cqh;
+      }
+    }
+  }
+
+  /* Anchovision, yakın plan: dikey perdeler */
+  .g-kagit {
+    --x: 43cqw;
+    --y: 50cqh;
+    --w: 52cqw;
+  }
+  .g-kadraj {
+    --x: 44cqw;
+    --y: 50cqh;
+    --w: 73cqw;
+  }
+  .g-kalem {
+    --x: 91cqw;
+    --y: 46cqh;
+    --w: 11cqw;
+  }
+  .g-adim1 {
+    --x: 44cqw;
+    --y: 19.5cqh;
+    --w: 72cqw;
+  }
+  .g-adim2 {
+    --x: 56cqw;
+    --y: 41cqh;
+    --w: 66cqw;
+  }
+  .g-adim3 {
+    --x: 49cqw;
+    --y: 72cqh;
+    --w: 78cqw;
+  }
+  .g-cicek {
+    --x: 50cqw;
+    --y: 50cqh;
+    --w: 56cqw;
+  }
+  .g-tekrar {
+    --x: 50cqw;
+    --y: 50cqh;
+    --w: 88cqw;
+  }
+
+  /* Kahve dükkânı */
+  .k-pencere {
+    --x: 42cqw;
+    --y: 43cqh;
+    --w: min(66cqw, 96cqh);
+  }
+  .k-mobil {
+    --x: 78cqw;
+    --y: 62cqh;
+    --w: min(17cqw, 31cqh);
+  }
+  .k-menu {
+    --x: 13cqw;
+    --y: 62cqh;
+    --w: min(20cqw, 34cqh);
+  }
+  .k-fincan {
+    --x: 27cqw;
+    --y: 83cqh;
+    --w: min(19cqw, 32cqh);
+  }
+  @container (max-aspect-ratio: 5/4) {
+    .k-pencere {
+      --x: 48cqw;
+      --y: 36cqh;
+      --w: min(82cqw, 92cqh);
+    }
+    .k-mobil {
+      --x: 80cqw;
+      --y: 62cqh;
+      --w: min(25cqw, 28cqh);
+    }
+    .k-menu {
+      --x: 14cqw;
+      --y: 66cqh;
+      --w: 26cqw;
+    }
+    .k-fincan {
+      --x: 42cqw;
+      --y: 80cqh;
+      --w: 30cqw;
+    }
+  }
+
+  /* Otreka */
+  .o-kasa {
+    --x: 42cqw;
+    --y: 51cqh;
+    --w: min(44cqw, 88cqh);
+  }
+  .o-tablet {
+    --x: 71cqw;
+    --y: 62cqh;
+    --w: min(25cqw, 58cqh);
+  }
+  .o-telefon {
+    --x: 88cqw;
+    --y: 56cqh;
+    --w: min(10cqw, 30cqh);
+  }
+  .o-fis {
+    --x: 13cqw;
+    --y: 48cqh;
+    --w: min(11cqw, 30cqh);
+  }
+  @container (max-aspect-ratio: 5/4) {
+    /* Sol alt köşe başlığın yeridir, koyu tasvir oraya girmez */
+    .o-kasa {
+      --x: 43cqw;
+      --y: 37cqh;
+      --w: min(72cqw, 76cqh);
+    }
+    .o-tablet {
+      --x: 67cqw;
+      --y: 78cqh;
+      --w: min(39cqw, 46cqh);
+    }
+    .o-telefon {
+      --x: 90cqw;
+      --y: 60cqh;
+      --w: min(17cqw, 21cqh);
+    }
+    .o-fis {
+      --x: 90cqw;
+      --y: 26cqh;
+      --w: 16cqw;
+    }
+  }
+
+  /* LGS */
+  .l-optik {
+    --x: 35cqw;
+    --y: 47cqh;
+    --w: min(46cqw, 56cqh);
+  }
+  .l-yol {
+    --x: 68cqw;
+    --y: 24cqh;
+    --w: min(62cqw, 60cqh);
+  }
+  .l-telefon {
+    --x: 76cqw;
+    --y: 60cqh;
+    --w: min(27cqw, 34cqh);
+  }
+  @container (min-aspect-ratio: 5/4) {
+    .l-optik {
+      --x: 45cqw;
+      --y: 52cqh;
+      --w: 56cqh;
+    }
+    .l-yol {
+      --x: 24cqw;
+      --y: 46cqh;
+      --w: 72cqh;
+    }
+    .l-telefon {
+      --x: 74cqw;
+      --y: 54cqh;
+      --w: 39cqh;
+    }
+  }
+
+  /* Fıkra */
+  .f-soru {
+    --x: 46cqw;
+    --y: 30cqh;
+    --w: min(70cqw, 78cqh);
+  }
+  .f-cevap {
+    --x: 60cqw;
+    --y: 65cqh;
+    --w: min(56cqw, 62cqh);
+  }
+  .f-balon {
+    --x: 12cqw;
+    --y: 70cqh;
+    --w: 30cqw;
+  }
+  @container (min-aspect-ratio: 5/4) {
+    .f-soru {
+      --x: 34cqw;
+      --y: 40cqh;
+      --w: 78cqh;
+    }
+    .f-cevap {
+      --x: 70cqw;
+      --y: 58cqh;
+      --w: 66cqh;
+    }
+    .f-balon {
+      --x: 90cqw;
+      --y: 22cqh;
+      --w: 30cqh;
+    }
+  }
+
+  /* Teknofest */
+  .t-ucak {
+    --x: 60cqw;
+    --y: 26cqh;
+    --w: min(62cqw, 74cqh);
+  }
+  .t-sunucu {
+    --x: 34cqw;
+    --y: 62cqh;
+    --w: min(48cqw, 50cqh);
+  }
+  .t-kod {
+    --x: 82cqw;
+    --y: 72cqh;
+    --w: 30cqw;
+  }
+  @container (min-aspect-ratio: 5/4) {
+    .t-ucak {
+      --x: 70cqw;
+      --y: 36cqh;
+      --w: 74cqh;
+    }
+    .t-sunucu {
+      --x: 31cqw;
+      --y: 49cqh;
+      --w: 62cqh;
+    }
+    .t-kod {
+      --x: 52cqw;
+      --y: 78cqh;
+      --w: 30cqh;
+    }
+  }
+
+  /*
+   * Proje sayfasının açılışı: dev başlık ışığın alt kenarına taşar. Başlığın
+   * üstüne gelen tasvirler ondan önce biter, yoksa siyah harf koyu tasvire karışır.
+   */
+  @media (min-width: 60.01rem) {
+    .p-screen .a-tel {
+      --w: min(36cqh, 15.4cqw);
+    }
+    .p-screen .a-tel-1 {
+      --x: 56cqw;
+      --y: 44cqh;
+    }
+    .p-screen .a-tel-2 {
+      --x: 73.3cqw;
+      --y: 53cqh;
+    }
+    .p-screen .a-tel-3 {
+      --x: 90.4cqw;
+      --y: 47cqh;
+    }
+  }
+  @container (min-aspect-ratio: 5/4) {
+    .p-screen .k-pencere {
+      --y: 42cqh;
+    }
+    .p-screen .k-menu {
+      --y: 49cqh;
+    }
+    .p-screen .k-mobil {
+      --x: 77cqw;
+      --y: 45cqh;
+      --w: min(17cqw, 30cqh);
+    }
+    .p-screen .k-fincan {
+      --x: 92cqw;
+      --y: 68cqh;
+      --w: min(12cqw, 24cqh);
+    }
+    .p-screen .o-kasa {
+      --x: 40cqw;
+      --y: 48cqh;
+      --w: min(42cqw, 84cqh);
+    }
+    .p-screen .o-tablet {
+      --x: 72.5cqw;
+      --y: 56cqh;
+      --w: min(24cqw, 56cqh);
+    }
+    .p-screen .o-telefon {
+      --x: 90cqw;
+      --y: 52cqh;
+    }
+    .p-screen .l-optik {
+      --y: 44cqh;
+      --w: 49cqh;
+    }
+    .p-screen .l-telefon {
+      --y: 45cqh;
+      --w: 34cqh;
+    }
+    .p-screen .t-sunucu {
+      --y: 44cqh;
+      --w: 56cqh;
+    }
+    .p-screen .t-kod {
+      --y: 66cqh;
+      --w: 25cqh;
+    }
+  }
+  @container (max-aspect-ratio: 5/4) {
+    .p-screen .k-menu {
+      --y: 58cqh;
+    }
+    .p-screen .k-mobil {
+      --y: 58cqh;
+    }
+    .p-screen .k-fincan {
+      --y: 74cqh;
+      --w: 24cqw;
+    }
+    .p-screen .o-tablet {
+      --y: 73cqh;
+    }
+    .p-screen .l-optik {
+      --y: 44cqh;
+      --w: min(46cqw, 52cqh);
+    }
+    .p-screen .l-telefon {
+      --y: 55cqh;
+      --w: min(26cqw, 32cqh);
+    }
+    .p-screen .t-sunucu {
+      --y: 58cqh;
+      --w: min(46cqw, 47cqh);
+    }
+  }
+
+  /* Telefon yatay tutulduğunda ışık alçak bir şerittir; tasvirler başlığın üstünde kalır */
+  @media (max-width: 60rem) {
+    @container (min-aspect-ratio: 2/1) {
+      .p-screen .a-tel {
+        --w: 27cqh;
+      }
+      .p-screen .a-tel-1 {
+        --y: 40cqh;
+      }
+      .p-screen .a-tel-2 {
+        --y: 36cqh;
+      }
+      .p-screen .a-tel-3 {
+        --y: 42cqh;
+      }
+      .p-screen .o-kasa {
+        --y: 42cqh;
+        --w: 74cqh;
+      }
+      .p-screen .f-cevap {
+        --y: 48cqh;
+        --w: 58cqh;
+      }
+    }
+  }
+
+  .s-work-screen .k-fincan {
+    --y: 75cqh;
+    --w: min(17cqw, 28cqh);
+  }
+
+  /* Ana sayfa, geniş ekran: "Kahve dükkânı" ışığın sağ kenarına, "Otreka" alt kenarına biner */
+  @media (min-width: 60.01rem) {
+    .act-screen .k-pencere {
+      --x: 39cqw;
+      --y: 43cqh;
+      --w: min(66cqw, 90cqh);
+    }
+    .act-screen .k-mobil {
+      --x: 83cqw;
+      --y: 71cqh;
+      --w: min(22cqw, 24cqh);
+    }
+    .act-screen .o-kasa {
+      --y: 46cqh;
+      --w: min(44cqw, 80cqh);
+    }
+  }
+  @media (max-width: 60rem) {
+    .act-screen .k-menu {
+      --y: 60cqh;
+    }
+    .act-screen .k-mobil {
+      --y: 58cqh;
+    }
+    .act-screen .k-fincan {
+      --y: 74cqh;
+      --w: min(24cqw, 30cqh);
+    }
+    .act-screen .o-tablet {
+      --y: 75cqh;
+    }
+  }
+
+  /* Bir sitenin kurulması: parçaların son yerleri bir sayfa oluşturur */
+  .screen .b-page {
+    --bw: min(78cqw, 118cqh);
+  }
+  [class^='b-'],
+  [class*=' b-'] {
+    --bw: min(78cqw, 118cqh);
+    --u: calc(var(--bw) / 100);
+    --ox: calc(50cqw - 50 * var(--u));
+    --oy: calc(50cqh - 33.5 * var(--u));
+    left: calc(var(--ox) + var(--px) * var(--u));
+    top: calc(var(--oy) + var(--py) * var(--u));
+    width: calc(var(--pw) * var(--u));
+    height: calc(var(--ph) * var(--u));
+    aspect-ratio: auto;
+    border-radius: calc(0.8 * var(--u));
+  }
+  .b-page {
+    --px: 0;
+    --py: 0;
+    --pw: 100;
+    --ph: 67;
+    border-radius: calc(1.6 * var(--u));
+  }
+  .b-bar {
+    --px: 0;
+    --py: 0;
+    --pw: 100;
+    --ph: 6.4;
+  }
+  .b-logo {
+    --px: 4;
+    --py: 10;
+    --pw: 12;
+    --ph: 3.2;
+  }
+  .b-link1 {
+    --px: 72;
+    --py: 10.8;
+    --pw: 9;
+    --ph: 1.6;
+  }
+  .b-link2 {
+    --px: 85;
+    --py: 10.8;
+    --pw: 11;
+    --ph: 1.6;
+  }
+  .b-title1 {
+    --px: 4;
+    --py: 20;
+    --pw: 42;
+    --ph: 5;
+  }
+  .b-title2 {
+    --px: 4;
+    --py: 27;
+    --pw: 31;
+    --ph: 5;
+  }
+  .b-text1 {
+    --px: 4;
+    --py: 35.4;
+    --pw: 36;
+    --ph: 1.5;
+  }
+  .b-text2 {
+    --px: 4;
+    --py: 38.6;
+    --pw: 28;
+    --ph: 1.5;
+  }
+  .b-button {
+    --px: 4;
+    --py: 43.4;
+    --pw: 17;
+    --ph: 5.4;
+    border-radius: calc(2.7 * var(--u));
+  }
+  .b-photo {
+    --px: 58;
+    --py: 17.5;
+    --pw: 34;
+    --ph: 31.2;
+  }
+  .b-card1 {
+    --px: 4;
+    --py: 53.6;
+    --pw: 38;
+    --ph: 9.6;
+  }
+  .b-card2 {
+    --px: 47.4;
+    --py: 53.2;
+    --pw: 7.6;
+    --ph: 10.3;
+  }
+  .b-card3 {
+    --px: 60;
+    --py: 53.6;
+    --pw: 36;
+    --ph: 9.6;
+  }
+
+  /* Kurulan sitenin son hâli. Birim (--u) sayfa genişliğinin yüzde biri. */
+  .sample-site {
+    position: absolute;
+    overflow: hidden;
+    background: #ffd338;
+    color: #160f04;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+  }
+  .sample-site > * {
+    position: absolute;
+  }
+  .ss-bar {
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: calc(1.1 * var(--u));
+    height: calc(6.4 * var(--u));
+    padding-inline: calc(2.4 * var(--u));
+    background: #160f04;
+    color: #ffd338;
+    font-size: calc(1.9 * var(--u));
+    font-weight: 450;
+  }
+  .ss-bar i {
+    width: calc(1.5 * var(--u));
+    height: calc(1.5 * var(--u));
+    border-radius: 50%;
+    background: #ffd338;
+  }
+  .ss-bar span {
+    margin-inline: auto;
+    translate: calc(-3 * var(--u)) 0;
+  }
+  .ss-brand {
+    left: calc(4 * var(--u));
+    top: calc(9.6 * var(--u));
+    font-size: calc(2.7 * var(--u));
+    font-weight: 700;
+  }
+  .ss-nav {
+    right: calc(4 * var(--u));
+    top: calc(10 * var(--u));
+    display: flex;
+    gap: calc(4 * var(--u));
+    font-size: calc(2.1 * var(--u));
+  }
+  .ss-title {
+    left: calc(4 * var(--u));
+    top: calc(19 * var(--u));
+    width: calc(53 * var(--u));
+    font-size: calc(5.35 * var(--u));
+    font-weight: 700;
+    font-variation-settings: 'SHRP' 100;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .ss-text {
+    left: calc(4 * var(--u));
+    top: calc(33.6 * var(--u));
+    width: calc(40 * var(--u));
+    font-size: calc(2.2 * var(--u));
+    font-weight: 450;
+    line-height: 1.38;
+  }
+  .ss-button {
+    left: calc(4 * var(--u));
+    top: calc(43.2 * var(--u));
+    padding: calc(1.5 * var(--u)) calc(2.8 * var(--u));
+    border-radius: calc(3 * var(--u));
+    background: #160f04;
+    color: #ffd338;
+    font-size: calc(2.1 * var(--u));
+  }
+  .ss-photo {
+    left: calc(58 * var(--u));
+    top: calc(17.5 * var(--u));
+    width: calc(34 * var(--u));
+    max-width: none;
+    height: auto;
+  }
+  .ss-cards {
+    left: calc(4 * var(--u));
+    right: calc(4 * var(--u));
+    top: calc(53.2 * var(--u));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(2 * var(--u));
+    font-size: calc(2 * var(--u));
+  }
+  .ss-cards p {
+    display: grid;
+    align-content: center;
+    height: calc(10 * var(--u));
+    padding-inline: calc(2.2 * var(--u));
+    border-radius: calc(0.8 * var(--u));
+    background: #fff;
+  }
+  .ss-cards b {
+    font-size: calc(2.5 * var(--u));
+    font-weight: 700;
+  }
+  .ss-cards span {
+    font-weight: 450;
+  }
+}

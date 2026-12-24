@@ -1,0 +1,354 @@
+@layer reset, base, stage, parts, pages, motion, print;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  ul,
+  ol {
+    margin: 0;
+  }
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+  img,
+  svg,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    padding: 0;
+  }
+}
+
+@layer base {
+  :root {
+    /* Karanlık oda, lamba ve ikisinin arası */
+    --gece: #000;
+    --is: #0a0612;
+    --isik: #f3ecff;
+    --lila: #d3c3f6;
+    --mor: #9a55ff;
+    --derin: #3a0f9c;
+    --buz: #cfe8ff;
+    --murekkep: #0a0313;
+    --cizgi: rgb(203 184 242 / 0.2);
+
+    --m: clamp(1.25rem, 3.4vw, 3.5rem);
+    --bar: 4.75rem;
+    --yumusak: cubic-bezier(0.22, 1, 0.36, 1);
+    --akis: cubic-bezier(0.65, 0, 0.35, 1);
+
+    --t-dev: clamp(3.4rem, 0.9rem + 8.2vw, 8.5rem);
+    --t-buyuk: clamp(2.35rem, 1.35rem + 3.7vw, 5rem);
+    --t-orta: clamp(1.55rem, 1.2rem + 1.4vw, 2.5rem);
+    --t-ara: clamp(1.2rem, 1.08rem + 0.5vw, 1.5rem);
+    --t-govde: clamp(1.0625rem, 1rem + 0.26vw, 1.2rem);
+    --t-kucuk: 1rem;
+
+    color-scheme: dark;
+    background: var(--gece);
+  }
+
+  html {
+    font-family: var(--font-geologica), system-ui, sans-serif;
+    font-variation-settings: 'SHRP' 0;
+    font-size: 100%;
+    line-height: 1.55;
+    color: var(--isik);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+    scrollbar-color: #4a3a6e #000;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100svh;
+    font-size: var(--t-govde);
+    font-weight: 350;
+    background: var(--gece);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--mor);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    font-variation-settings: 'SHRP' 100;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: rgb(203 184 242 / 0.55);
+    transition: text-decoration-color 0.25s;
+  }
+  /* Üzerine gelme kuralları yalnız fareyle: dokunmatikte son dokunulan öğede asılı kalır */
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      text-decoration-color: currentcolor;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--buz);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .skip {
+    position: fixed;
+    z-index: 100;
+    top: 0.75rem;
+    left: var(--m);
+    padding: 0.75rem 1.1rem;
+    background: var(--isik);
+    color: var(--murekkep);
+    font-weight: 600;
+    translate: 0 -200%;
+  }
+  .skip:focus {
+    translate: 0 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Perde, tasvirler ve mürekkep                                        */
+/* ------------------------------------------------------------------ */
+@layer stage {
+  .stage-canvas {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100lvh;
+    pointer-events: none;
+    opacity: 0;
+    view-transition-name: perde;
+  }
+  [data-gl='on'] .stage-canvas {
+    opacity: 1;
+  }
+
+  main,
+  footer {
+    position: relative;
+    z-index: 1;
+  }
+  main:focus {
+    outline: none;
+  }
+
+  /*
+   * Perdenin HTML'deki yeri. WebGL çalışıyorsa yalnızca ölçü verir;
+   * çalışmıyorsa aynı ışığı CSS ile taklit eder.
+   */
+  .screen {
+    position: relative;
+    container-type: size;
+    overflow: clip;
+  }
+  .screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 88% 108% at var(--lx, 50%) var(--ly, 50%),
+      var(--core) 0%,
+      color-mix(in oklab, var(--core), var(--mid) 28%) 36%,
+      color-mix(in oklab, var(--core), var(--mid) 66%) 62%,
+      var(--mid) 86%,
+      var(--deep) 150%
+    );
+    box-shadow: inset 0 0 40px rgb(0 0 0 / 0.55);
+  }
+  [data-gl='on'] .screen::before {
+    display: none;
+  }
+  /* Perdeyi alttaki tuval boyar. Boş katman bir şey çizmez; denetim araçlarına
+     buranın zemininin sayfanın siyahı olmadığını söyler. */
+  [data-gl='on'] .screen {
+    background-image: linear-gradient(transparent, transparent);
+  }
+  [data-gl='wait'] .screen::before {
+    animation: lamp-in 0.7s 1.4s both;
+  }
+
+  .fig,
+  .shape,
+  .shot {
+    --a: 1;
+    --r: 0deg;
+    position: absolute;
+    left: calc(var(--x) - var(--w) / 2);
+    top: calc(var(--y) - var(--w) / var(--a) / 2);
+    width: var(--w);
+    aspect-ratio: var(--a);
+    rotate: var(--r);
+    pointer-events: none;
+  }
+  .fig {
+    background: var(--src) center / 100% 100% no-repeat;
+  }
+  .shape {
+    background: #0a0313;
+  }
+  .shape[data-skin] {
+    background: rgb(26 0 60 / 0.42);
+  }
+  [data-gl='on'] :is(.fig, .shape) {
+    background: none;
+  }
+  [data-gl='wait'] .fig {
+    background-image: none;
+  }
+  [data-gl='wait'] .shape {
+    visibility: hidden;
+  }
+
+  .shot {
+    --bezel: calc(var(--w) * 0.032);
+    padding: var(--bezel);
+    border-radius: calc(var(--w) * 0.15);
+  }
+  .shot-face {
+    position: absolute;
+    inset: 0;
+    padding: var(--bezel);
+    border-radius: inherit;
+    background: #050208;
+    overflow: hidden;
+  }
+  .shot-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    border-radius: calc(var(--w) * 0.12);
+  }
+  .shot[data-frame='window'] {
+    --bezel: calc(var(--w) * 0.008);
+    border-radius: calc(var(--w) * 0.014);
+  }
+  .shot[data-frame='window'] img {
+    border-radius: calc(var(--w) * 0.008);
+  }
+  [data-gl='on'] .shot-face,
+  [data-gl='wait'] .shot-face {
+    opacity: var(--n, 0);
+  }
+
+  /*
+   * Mürekkep: başlık ışığın üzerindeyken siyah, karanlıktayken açık.
+   * Koyu bölge, perdenin öğeye göre konumudur (--il, --it, --iw, --ih) ve
+   * ışığın yeterince parlak olduğu daireyle sınırlıdır (--ix, --iy, --ir).
+   * Bunları motor günceller; motor yoksa sayfa CSS'inde aynı ölçülerden
+   * hesaplanan --il0, --it0, --iw0, --ih0 geçerlidir.
+   */
+  .ink {
+    --dark: var(--murekkep);
+    --light: var(--isik);
+    color: transparent;
+    background-image:
+      radial-gradient(circle at var(--ix, 0) var(--iy, 0), var(--dark) var(--ir, 99999px), var(--light) calc(var(--ir, 99999px) + 1px)),
+      linear-gradient(var(--light), var(--light));
+    background-repeat: no-repeat;
+    /* Büyük İ, Ü, Ğ'nin üstü kutudan taşmasın */
+    padding-top: 0.14em;
+    margin-top: -0.14em;
+    background-position:
+      var(--il, var(--il0, 0px)) var(--it, calc(var(--it0, 0px) + 0.14em)),
+      0 0;
+    background-size:
+      var(--iw, var(--iw0, 0px)) var(--ih, var(--ih0, 0px)),
+      100% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  /* Küçük yazıda tam siyah ve tam beyaz: hangi parlaklık olursa olsun biri en az 4,58:1 verir */
+  p.ink,
+  h3.ink {
+    --dark: #000;
+    --light: #fff;
+  }
+  .ink::selection,
+  .ink *::selection {
+    color: #fff;
+  }
+  @media (forced-colors: active) {
+    .ink {
+      color: CanvasText;
+      background: none;
+    }
+  }
+
+  @keyframes lamp-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

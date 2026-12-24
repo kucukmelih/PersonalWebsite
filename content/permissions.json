@@ -1,0 +1,11 @@
+{
+  "_aciklama": "Paylaşım izinleri. granted: true yapmadan önce izni yazılı olarak doğrulayın. İzni olmayan görseller derlemeye hiç girmez.",
+  "client-site": {
+    "granted": false,
+    "note": "Kahve dükkânı sitesinin adı, ekran görüntüleri ve bağlantısı. İşletme sahibinin portfolyoda gösterime izni bekleniyor."
+  },
+  "cv-download": {
+    "granted": false,
+    "note": "CV indirme düğmesi. Telefon numarası çıkarılmış, paylaşıma uygun bir CV gerekir."
+  }
+}
