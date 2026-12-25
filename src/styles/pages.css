@@ -1230,6 +1230,11 @@
     filter: blur(calc(var(--uzak, 0) * 22px));
     scale: calc(1 + var(--uzak, 0) * 0.5);
   }
+  /* Telefonda küçük perde üzerinde şekiller okunabilirliğini korur. */
+  [data-mobile-static] .distance .fig {
+    filter: blur(calc(var(--uzak, 0) * 3px));
+    scale: calc(1 + var(--uzak, 0) * 0.12);
+  }
   .a-links {
     padding-bottom: clamp(5rem, 16svh, 10rem);
   }
