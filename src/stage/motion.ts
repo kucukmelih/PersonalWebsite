@@ -5,6 +5,10 @@
  */
 export const MOTION_KEY = 'hareket';
 
+/** Telefonlarda sahneler sabit görünür; yatay tutuş da aynı davranışı korur. */
+export const MOBILE_STATIC_QUERY =
+  '(hover: none) and (pointer: coarse) and (max-width: 48rem), (hover: none) and (pointer: coarse) and (max-width: 60rem) and (max-height: 32rem)';
+
 type Listener = (on: boolean) => void;
 const listeners = new Set<Listener>();
 

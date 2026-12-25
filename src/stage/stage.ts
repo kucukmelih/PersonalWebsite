@@ -132,7 +132,6 @@ export class Stage {
   private idle = 0;
   private motion: boolean;
   private pointer = { x: 0, y: 0, active: false, touch: false, until: 0 };
-  private tap: { id: number; x: number; y: number; scroll: number } | null = null;
   private segments = new Map<string, Segment>();
   /** Son karede ekranda yanan zincir; sayfa geçişi buradan başlar */
   private burning: Glow | null = null;
@@ -177,7 +176,6 @@ export class Stage {
     addEventListener('pointermove', this.onPointer, passive);
     addEventListener('pointerdown', this.onPress, passive);
     addEventListener('pointerup', this.onRelease, passive);
-    addEventListener('pointercancel', this.onCancel, passive);
     document.documentElement.addEventListener('pointerleave', this.onLeave, passive);
     document.addEventListener('visibilitychange', this.onVisibility, { signal });
     canvas.addEventListener(
@@ -236,8 +234,6 @@ export class Stage {
   };
 
   private onPointer = (e: PointerEvent): void => {
-    // Dokunarak kaydırma lambayı parmağın peşinden sürüklemesin.
-    if (e.pointerType === 'touch') return;
     this.pointer.x = e.clientX;
     this.pointer.y = e.clientY;
     this.pointer.active = true;
@@ -247,35 +243,15 @@ export class Stage {
   };
 
   private onPress = (e: PointerEvent): void => {
+    this.onPointer(e);
     const target = e.target instanceof Element ? e.target : null;
     if (!this.motion || target?.closest('a, button, input, textarea, select, label, dialog, summary')) return;
-    if (e.pointerType === 'touch') {
-      this.tap = { id: e.pointerId, x: e.clientX, y: e.clientY, scroll: scrollY };
-      return;
-    }
-    this.onPointer(e);
-    this.addRipple(e.clientX, e.clientY);
+    const hit = this.views.some((v) => e.clientX > v.x && e.clientX < v.x + v.w && e.clientY > v.y && e.clientY < v.y + v.h);
+    if (hit) this.ripples = [{ x: e.clientX, y: e.clientY, age: 0, power: 1 }, ...this.ripples].slice(0, 3);
   };
-
-  private addRipple(x: number, y: number): void {
-    const hit = this.views.some((v) => x > v.x && x < v.x + v.w && y > v.y && y < v.y + v.h);
-    if (hit) {
-      this.ripples = [{ x, y, age: 0, power: 1 }, ...this.ripples].slice(0, 3);
-      this.input();
-    }
-  }
 
   private onRelease = (e: PointerEvent): void => {
-    if (e.pointerType !== 'touch') return;
-    const tap = this.tap;
-    this.tap = null;
-    if (tap && tap.id === e.pointerId && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10 && Math.abs(scrollY - tap.scroll) < 4) {
-      this.addRipple(e.clientX, e.clientY);
-    }
-  };
-
-  private onCancel = (e: PointerEvent): void => {
-    if (this.tap?.id === e.pointerId) this.tap = null;
+    if (e.pointerType === 'touch') this.pointer.until = this.clock + 0.9;
   };
 
   private onLeave = (): void => {

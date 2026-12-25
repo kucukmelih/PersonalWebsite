@@ -1,6 +1,20 @@
 import { expect, test } from '@playwright/test';
 import { PAGES, expectNoOverflow, open, watch } from './yardimci';
 
+test('iPhone üzerinde sahneler hareket motoru açılmadan görünür', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Telefon davranışı iPhone projesinde sınanır');
+  await page.addInitScript(() => localStorage.setItem('hareket', 'acik'));
+  await open(page, '/');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+  await expect(page.locator('html')).toHaveAttribute('data-gl', 'off');
+  await expect(page.locator('.hero-screen .fig').first()).toBeVisible();
+  await expect(page.locator('.motion-toggle').first()).toBeHidden();
+  await page.setViewportSize({ width: 956, height: 440 });
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+  await expect(page.locator('html')).toHaveAttribute('data-gl', 'off');
+});
+
 /** Firefox, Safari motoru (WebKit) ve iPhone boyutunda WebKit üzerinde koşar. */
 for (const path of PAGES) {
   test(`${path} açılır, taşmaz, hata vermez`, async ({ page }) => {

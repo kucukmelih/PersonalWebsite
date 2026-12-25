@@ -352,3 +352,9 @@
     }
   }
 }
+
+@layer motion {
+  [data-mobile-static] .motion-toggle {
+    display: none;
+  }
+}

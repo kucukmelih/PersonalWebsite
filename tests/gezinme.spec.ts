@@ -105,15 +105,22 @@ test.describe('telefon', () => {
     await expect(menu).toBeHidden();
   });
 
-  test('sabit sahneler dokunmatik ekranda da sırayla gelir', async ({ page }) => {
+  test('telefonda sahneler sabit görüntülerle doğal sırada akar', async ({ page }) => {
     await open(page, '/');
-    const shown: string[] = [];
-    const end = await page.locator('.acts').evaluate((el) => el.getBoundingClientRect().bottom + scrollY - innerHeight);
-    for (let y = MOBILE.viewport.height; y < end; y += MOBILE.viewport.height / 2) {
-      await scrollTo(page, y);
-      const titles = await page.locator('.acts .act:not([data-hidden]) .act-title').allTextContents();
-      for (const t of titles) if (!shown.includes(t)) shown.push(t);
+    await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+    await expect(page.locator('html')).toHaveAttribute('data-gl', 'off');
+    expect(await page.locator('.motion-toggle').count()).toBeGreaterThan(0);
+    for (const toggle of await page.locator('.motion-toggle').all()) await expect(toggle).toBeHidden();
+    const acts = page.locator('.acts .act');
+    await expect(acts.locator('.act-title')).toHaveText(['Anchovision', 'Kahve dükkânı', 'Otreka']);
+    const bounds = await acts.evaluateAll((nodes) => nodes.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, pin: getComputedStyle(el.querySelector('.act-pin')!).position };
+    }));
+    for (let i = 0; i < bounds.length; i++) {
+      expect(bounds[i]!.pin).not.toBe('sticky');
+      if (i) expect(bounds[i]!.top).toBeGreaterThanOrEqual(bounds[i - 1]!.bottom - 1);
     }
-    expect(shown).toEqual(['Anchovision', 'Kahve dükkânı', 'Otreka']);
+    for (const act of await acts.all()) await expect(act.getByRole('link', { name: /Projeyi incele/ })).toBeVisible();
   });
 });

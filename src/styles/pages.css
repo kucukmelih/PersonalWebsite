@@ -1819,24 +1819,6 @@
         min-height: auto;
       }
     }
-    /* Dokunmatik telefonda sahneler daha kısa tutulur; kaydırma doğal hissedilir. */
-    @media (max-width: 60rem) and (hover: none) and (pointer: coarse) {
-      .act-anchovision {
-        --hold: 215svh;
-      }
-      .act-kahve {
-        --hold: 190svh;
-      }
-      .act-otreka {
-        --hold: 145svh;
-      }
-      .build {
-        --hold: 170svh;
-      }
-      .build-long {
-        --hold: 225svh;
-      }
-    }
     /* Yer dar olduğunda adımlar üst üste: her an yalnız o anki adım okunur */
     @media (max-width: 60rem), (max-height: 50rem), (max-width: 80rem) and (max-height: 58rem) {
       .build-steps {
