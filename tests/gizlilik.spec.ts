@@ -24,7 +24,7 @@ test('telefon ve CV hiçbir sayfada yoktur, başarı oranı neyin üzerinde öl�
     await page.goto(path);
     const html = await page.content();
     expect(html, path).not.toMatch(/tel:|\+90|\b05\d{2}[\s-]?\d{3}/);
-    expect(html.replace(/Geçmiş sınav sorularında %99,503/g, ''), path).not.toMatch(/99[.,]5/);
+    expect(html.replace(/Çıkmış LGS ve YKS sorularında yaptığımız denemede %99,8|Çıkmış LGS ve YKS sorularındaki denemede %99,8/g, ''), path).not.toMatch(/%99[.,]\d/);
     expect(html, path).not.toMatch(/\bbiz(?:im)? ekib|ekibimiz|müşterilerimiz|şirketimiz/i);
     if (!permissions['cv-download']!.granted) await expect(page.getByText('CV’yi indir')).toHaveCount(0);
   }

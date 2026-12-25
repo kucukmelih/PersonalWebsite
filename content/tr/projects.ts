@@ -10,16 +10,16 @@ import type { Project } from '../types';
 export const projects: Project[] = [
   {
     // Doğrula: ürün adı, katkı maddeleri ve teknoloji listesi CV'de yok.
-    // Başarı oranı kullanıcının isteğiyle yazıldı (24 Aralık 2026). Hep "geçmiş sınav soruları" ile birlikte geçer.
+    // 25 Aralık 2026: oran ve kapsam ürün sahibinin bildirdiği deneme sonucudur.
     slug: 'anchovision',
     name: 'Anchovision',
     shortName: 'Anchovision',
     kind: 'Mobil uygulama, yapay zekâ',
-    summary: 'YKS, LGS ve KPSS’ye hazırlananlara takıldıkları sorunun çözüm yolunu anlatan mobil öğrenme platformu. Geçmiş sınav sorularında %99,503 başarı oranına ulaştı.',
+    summary: 'YKS, LGS ve KPSS’ye hazırlananlara takıldıkları sorunun çözüm yolunu anlatan mobil öğrenme platformu. Çıkmış LGS ve YKS sorularında yaptığımız denemede %99,8 başarıya ulaştı.',
     role: 'Kurucu, mobil uygulama ve yapay zekâ geliştiricisi',
     status: 'Geliştirmeye devam ediyorum',
     period: '2025’ten beri',
-    score: 'Geçmiş sınav sorularında %99,503',
+    score: 'Çıkmış LGS ve YKS sorularındaki denemede %99,8',
     palette: 'civit',
     scene: 'anchovision',
     visual: 'shadow',

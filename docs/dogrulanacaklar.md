@@ -16,7 +16,7 @@ Bu senin için bir çalışma listesi, sitede görünmez. Depoyu herkese açarsa
 
 ## Kaynaklarda çelişen ya da eksik olanlar
 
-**%99,503 başarı oranı.** 24 Aralık 2026'daki isteğinle, "geçmiş sınav sorularında" ifadesiyle yazıldı. Ana sayfada, proje listesinde ve Anchovision sayfasında duruyor. Soran olursa diye şunlar elinin altında olsun: hangi sınavlar ve kaç soru, hangi tarih ve sürüm, sonuç nasıl denetlendi.
+**%99,8 başarı oranı.** 25 Aralık 2026 tarihinde ürün sahibi, çıkmış LGS ve YKS sorularında yapılan deneme için bu oranı bildirdi. Ana sayfada, proje listesinde ve Anchovision sayfasında deneme kapsamıyla gösterilir. Denemenin sınav yılları, soru sayısı, tarihi, model sürümü ve değerlendirme yöntemi ayrıca belgelenmeli.
 
 **LGS Smart Learning AI ile Anchovision.** Aralarındaki ilişki kaynaklarda yazmıyor. Site ikisini birbirine bağlamıyor, ayrı şirket ya da ayrı ürün olduklarını da söylemiyor. Biri ötekinin devamıysa iki proje metnine birer cümle ekle.
 
