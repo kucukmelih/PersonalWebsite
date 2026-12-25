@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { PAGES, open, scrollTo } from './yardimci';
+import { MOBILE, PAGES, open, scrollTo } from './yardimci';
 
 /** Tuvalin kaç kare çizdiğini sayar (sayfa kodundan önce kurulur). */
 const countDraws = (page: Page) =>
@@ -88,4 +88,28 @@ test('girdi yokken ve ışık ekranda değilken çizim durur', async ({ page }) 
   // Fare oynayınca ışık yeniden uyanır
   await page.mouse.move(700, 300);
   await expect.poll(async () => draws(page)).toBeGreaterThan(rest);
+});
+
+test.describe('dokunmatik hareket', () => {
+  test.use(MOBILE);
+
+  test('parmak hareketi sahneyi uyandırmaz, perdeye dokunmak dalgayı başlatır', async ({ page }) => {
+    await countDraws(page);
+    await open(page, '/');
+    await expect.poll(async () => draws(page)).toBeGreaterThan(10);
+    await page.waitForTimeout(6800);
+    const before = await draws(page);
+    await page.evaluate(() => {
+      document.body.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'touch', pointerId: 7, clientX: 100, clientY: 250 }));
+    });
+    await page.waitForTimeout(300);
+    expect(await draws(page)).toBe(before);
+    await page.evaluate(() => {
+      const screen = document.querySelector('.hero-screen')!.getBoundingClientRect();
+      const event = { bubbles: true, pointerType: 'touch', pointerId: 7, clientX: screen.left + screen.width / 2, clientY: screen.top + screen.height / 2 };
+      document.body.dispatchEvent(new PointerEvent('pointerdown', event));
+      document.body.dispatchEvent(new PointerEvent('pointerup', event));
+    });
+    await expect.poll(async () => draws(page)).toBeGreaterThan(before);
+  });
 });
